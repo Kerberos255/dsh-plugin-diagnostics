@@ -1,8 +1,13 @@
 {
   "name": "dsh-plugin-diagnostics",
-  "version": "0.1.8",
+  "version": "0.1.9",
+  "dshCompatibility": {
+    "testedRuntime": "0.3.0-rc.4",
+    "policy": "warn"
+  },
+  "private": true,
   "type": "module",
-  "description": "Privacy-restricted JSONL lifecycle and failure diagnostics for DeepSeek Harness plugins.",
+  "description": "统一收集本地插件的加载、失败与任务状态，脱敏写入按日轮转的 JSONL 日志。",
   "main": "./index.js",
   "exports": {
     ".": "./index.js",
@@ -11,10 +16,9 @@
   "files": [
     "index.js",
     "logger.js",
+    "compatibility.js",
     "cordis.patch.yml",
-    "README.md",
-    "README.en.md",
-    "compatibility.js"
+    "README.md"
   ],
   "dsh": {
     "bundle": {
@@ -23,25 +27,14 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "4.0.5-alpha.1 || >=4.0.4 <5.0.0",
-    "@deepseek-ai/dsh-typert-protocol": "0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-alpha.1 || >=0.2.1",
-    "@deepseek-ai/dsh-app-boot": "0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-alpha.1 || >=0.2.1"
+    "@deepseek-ai/dsh-typert-protocol": ">=0.3.0-rc.4",
+    "@deepseek-ai/dsh-app-boot": ">=0.3.0-rc.4"
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs"
   },
   "engines": {
     "node": ">=24",
-    "dsh": ">=0.2.0-rc.2"
-  },
-  "license": "MIT",
-  "keywords": [
-    "dsh-plugin",
-    "deepseek-harness",
-    "diagnostics",
-    "logging"
-  ],
-  "dshCompatibility": {
-    "testedRuntime": "0.2.1-rc.2",
-    "policy": "warn"
+    "dsh": ">=0.3.0-rc.4"
   }
 }
